@@ -1,0 +1,64 @@
+version: "v0.4"
+project:
+  name: "Couplings of linear extensions and sharp cross-product inequalities for finite posets"
+  description: >-
+    For linear extensions of a finite poset, transferring one unit between
+    adjacent rank gaps admits a coupling in which the incomparable letters
+    preceding the middle mark gain at most one member and lose none.
+    The proof allows nonnegative log-concave weights with interval support.
+    Two weighted cross-product inequalities have optimal factors (k+1)/k
+    and (l+1)/l, attained even in width two.
+  authors: ["Luke"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Luke"]
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["06A07"]
+sources:
+  - title: "Couplings of linear extensions and sharp cross-product inequalities for finite posets"
+    authors: ["Luke"]
+    id: "https://hexagonmath.org/2612.05676v1"
+    type: "paper"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+related_formalizations:
+  - id: "urn:sha256:44a6ef2ca6097b34b74b1122ca47220c4260bf38418cae9c81f194019485f20d"
+    relationship: "builds-on"
+    note: >-
+      The partial Lean companion to the cited paper.
+      It verified the five-word example and several intermediate implications.
+      The submitted project includes the adapted sources and completes the proofs.
+status:
+  scope: >-
+    The Comparator target bundles the weighted coupling and both universal
+    inequalities. Separate proofs cover diagonal couplings, optimal constants,
+    minimum counterexample size, and the two-rank consequence. The unrestricted
+    Brightwell–Felsner–Trotter conjecture is outside this result.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: "Lean and mathlib, with iterative compilation and axiom checks."
+  notes: "The agent extended the companion and prepared the independent Challenge and module export."
+fidelity:
+  divergences: >-
+    The scalar field is any Archimedean linearly ordered field. Word positions
+    start at zero and ranks at one. The first lift uses repeated one-letter
+    enlargements. The proof does not rely on numerical experiments.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "The authorship and proof scope are documented in the README. Independent review and registry verification are pending."
+alignment:
+  namespace: "SharpPoset"
+  statements:
+    - source: "Theorem 1 and the two inequalities of Theorem 2"
+      lean: "SharpPoset.paper"
+      module: "Solution"
+      status: "proved"
+      note: "See Optimal for sharpness at every positive pair in width two."
+acknowledgements: "Lean, mathlib and the earlier Lean companion to the manuscript."
